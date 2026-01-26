@@ -12,7 +12,13 @@ deno task dev
 
 ## Usage
 
-Run directly with Deno:
+Run directly from the Deno registry:
+
+```bash
+API_KEY=your-tenor-api-key deno run --allow-net --allow-env @hzrd149/mcp-tenor-api
+```
+
+Or run from a local clone:
 
 ```bash
 API_KEY=your-tenor-api-key deno run --allow-net --allow-env mod.ts
