@@ -1,4 +1,4 @@
-import { ContentFilter, type TenorImage } from "./types";
+import { ContentFilter, type TenorImage } from "./types.ts";
 
 const MEDIA_FILTER = "gif,tinygif";
 const BASE_URL = "https://tenor.googleapis.com/v2/";

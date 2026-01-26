@@ -1,12 +1,12 @@
-#! /usr/bin/env bun
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { z } from "zod";
+#!/usr/bin/env -S deno run --allow-net --allow-env
+import { McpServer } from "npm:@modelcontextprotocol/sdk@1.25.3/server/mcp.js";
+import { StdioServerTransport } from "npm:@modelcontextprotocol/sdk@1.25.3/server/stdio.js";
+import { z } from "npm:zod@4.3.6";
 
-import { ContentFilter, type TenorImage } from "./types";
-import TenorManager from "./manager";
+import { ContentFilter, type TenorImage } from "./types.ts";
+import TenorManager from "./manager.ts";
 
-const API_KEY = process.env.API_KEY;
+const API_KEY = Deno.env.get("API_KEY");
 if (!API_KEY) {
   throw new Error("API_KEY environment variable is required");
 }
@@ -24,9 +24,9 @@ function formatResult(image: TenorImage): { type: "text"; text: string } {
   };
 }
 
-const CLIENT_KEY = process.env.CLIENT_KEY || "mcp-tenor-api";
-const LOCALE = process.env.LOCALE || "en_US";
-const COUNTRY = process.env.COUNTRY || "US";
+const CLIENT_KEY = Deno.env.get("CLIENT_KEY") || "mcp-tenor-api";
+const LOCALE = Deno.env.get("LOCALE") || "en_US";
+const COUNTRY = Deno.env.get("COUNTRY") || "US";
 
 const tenorManager = new TenorManager(
   API_KEY,
